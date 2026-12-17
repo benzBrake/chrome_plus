@@ -1051,7 +1051,9 @@ std::optional<TabHitResult> BuildTabHitResult(const UiaSession& session,
 }
 
 // Ancestors of a tab container are all browser chrome, so this climb never
-// enters the web content branch.
+// enters the web content branch. The region names mirror
+// `FindTabStripRegion`, including the pre-152
+// `HorizontalTabStripRegionView` kept for old-baseline fork browsers.
 ComPtr<IUIAutomationElement> FindRawTabStripRegionAncestor(
     const UiaSession& session,
     ComPtr<IUIAutomationElement> element) {
@@ -1061,7 +1063,8 @@ ComPtr<IUIAutomationElement> FindRawTabStripRegionAncestor(
             element.Get(), parent.ReleaseAndGetAddressOf()))) {
       return nullptr;
     }
-    if (HasClassName(parent, {L"HorizontalTabStripRegionViewOld",
+    if (HasClassName(parent, {L"HorizontalTabStripRegionView",
+                              L"HorizontalTabStripRegionViewOld",
                               L"VerticalTabStripRegionView"})) {
       return parent;
     }
